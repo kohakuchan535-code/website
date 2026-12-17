@@ -1,0 +1,457 @@
+/* =========================
+   About 詳細ページ
+   MOBILE FIRST
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #080303;
+    color: #fff0dc;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+/* ヘッダー */
+.detail-header {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #160403;
+    border-bottom: 2px solid #c99b42;
+    position: relative;
+    z-index: 100;
+}
+
+.detail-logo {
+    color: #e5bd55;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 4vw, 23px);
+    text-decoration: none;
+}
+
+/* ハンバーガー */
+.menu-button {
+    width: 42px;
+    height: 38px;
+    padding: 7px;
+    border: 1px solid #c99b42;
+    background: #310807;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    cursor: pointer;
+}
+
+.menu-button span {
+    width: 100%;
+    height: 2px;
+    background: #f2d16b;
+}
+
+/* ナビゲーション */
+.header-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    padding: 15px;
+    background: #160403;
+    border-bottom: 2px solid #c99b42;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+}
+
+.header-nav.is-open {
+    display: flex;
+}
+
+.header-nav a {
+    color: #f2d16b;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+/* メイン */
+.detail-main {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #100503;
+
+    /* 背景の縦横比を維持 */
+    background-image: url("../images/about_background_mobile.png");
+    background-position: top center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+}
+
+/* 内容 */
+.detail-content {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 45px 8% 35px;
+    position: relative;
+    z-index: 2;
+}
+
+/* タイトル */
+.detail-main h1 {
+    margin: 0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 12vw, 62px);
+    font-style: italic;
+    color: #f5cf61;
+    text-shadow: 0 2px 8px #3b1000;
+}
+
+.detail-subtitle {
+    margin: 0 0 35px;
+    text-align: center;
+    font-size: 20px;
+    color: #f5d879;
+}
+
+/* 見出し */
+.detail-main h2 {
+    margin: 25px 0 18px;
+    text-align: center;
+    color: #f5d16b;
+    font-size: clamp(21px, 6vw, 27px);
+    text-shadow: 0 2px 5px #000;
+}
+
+/* プロフィール */
+.profile-section dl {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    margin: 0;
+    background: rgba(15, 3, 2, 0.72);
+    font-size: clamp(13px, 3.6vw, 16px);
+}
+
+.profile-section dt,
+.profile-section dd {
+    margin: 0;
+    padding: 12px 8px;
+    border-top: 1px solid #c99b42;
+    border-bottom: 1px solid #c99b42;
+    line-height: 1.8;
+}
+
+.profile-section dt {
+    text-align: center;
+    font-weight: bold;
+    color: #f5d16b;
+    background: rgba(100, 20, 10, 0.7);
+}
+
+.profile-section dd {
+    color: #fff0dc;
+    overflow-wrap: anywhere;
+}
+
+/* 制作・活動 */
+.detail-main p:not(.detail-subtitle) {
+    margin: 0 auto 18px;
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.9;
+    text-align: center;
+    text-shadow: 0 1px 5px #000;
+}
+
+.creation-section,
+.future-section {
+    margin-top: 28px;
+}
+
+/* 戻るボタン */
+.back-button {
+    display: block;
+    width: min(100%, 280px);
+    margin: 35px auto 0;
+    padding: 13px 15px;
+    color: #f7dc83;
+    background: #650d12;
+    border: 2px solid #e2b84e;
+    border-radius: 40px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 18px;
+    box-shadow: 0 0 12px rgba(220, 153, 43, 0.4);
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s,
+        background 0.3s;
+}
+
+.back-button:hover {
+    transform: translateY(-4px);
+    background: #8a1719;
+    box-shadow: 0 0 20px rgba(255, 195, 70, 0.7);
+}
+
+.back-button:active {
+    transform: scale(0.96);
+}
+
+/* 花びら */
+.petal-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.petal {
+    position: absolute;
+    top: -70px;
+    width: clamp(24px, 7vw, 42px);
+    height: auto;
+    object-fit: contain;
+    animation: petal-fall 18s linear infinite;
+}
+
+.petal-one {
+    left: 12%;
+}
+
+.petal-two {
+    left: 55%;
+    animation-duration: 21s;
+}
+
+.petal-three {
+    left: 82%;
+    animation-duration: 19s;
+}
+
+@keyframes petal-fall {
+    0% {
+        transform: translate3d(0, -60px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+    .petal {
+        animation: none;
+        display: none;
+    }
+}
+
+/* =========================
+   About 詳細ページ PC版
+========================= */
+
+@media screen and (min-width: 769px) {
+    .detail-header {
+        min-height: 90px;
+        padding: 15px 5%;
+    }
+
+    .menu-button {
+        display: none;
+    }
+
+    .header-nav {
+        display: flex;
+        position: static;
+        width: auto;
+        padding: 0;
+        border: none;
+        flex-direction: row;
+        gap: 28px;
+        background: transparent;
+    }
+
+    .header-nav a {
+        font-size: 17px;
+    }
+
+    .detail-main {
+        width: 100%;
+        max-width: 1500px;
+        margin: 0 auto;
+        background-image: url("../images/about-detail-bg-pc.png");
+        background-position: center 150px;
+        background-size: 100% auto;
+        background-repeat: no-repeat;
+        background-color: #080303;
+    }
+
+    .detail-content {
+        max-width: 1000px;
+        padding: 65px 8% 55px;
+    }
+
+    .detail-main h1 {
+        font-size: 68px;
+    }
+
+    .detail-subtitle {
+        font-size: 24px;
+        margin-bottom: 40px;
+    }
+
+    .detail-main h2 {
+        font-size: 30px;
+        margin-top: 30px;
+    }
+
+    .profile-section dl {
+        grid-template-columns: 160px minmax(0, 1fr);
+        font-size: 21px;
+    }
+
+    .profile-section dt,
+    .profile-section dd {
+        padding: 13px 20px;
+    }
+
+    .detail-main p:not(.detail-subtitle) {
+        max-width: 760px;
+        font-size: 20px;
+        line-height: 2;
+    }
+
+    .back-button {
+        width: 300px;
+        font-size: 21px;
+        padding: 15px 25px;
+    }
+
+    .petal {
+        width: 42px;
+    }
+}
+
+/* PC版 ナビゲーションの動き */
+@media screen and (min-width: 769px) {
+    .header-nav a {
+        position: relative;
+        transition:
+            color 0.35s ease,
+            text-shadow 0.35s ease,
+            transform 0.35s ease;
+    }
+
+    .header-nav a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -8px;
+        width: 0;
+        height: 1px;
+        background: #e8c477;
+        box-shadow: 0 0 7px #e8c477;
+        transform: translateX(-50%);
+        transition: width 0.35s ease;
+    }
+
+    .header-nav a:hover {
+        color: #ffb6cf;
+        text-shadow: 0 0 9px #e8c477;
+        transform: translateY(-3px);
+    }
+
+    .header-nav a:hover::after {
+        width: 100%;
+    }
+}
+
+/* PC版 全体のサイズ調整 */
+@media screen and (min-width: 769px) {
+    /* 背景画像を少し小さく */
+    .detail-main {
+        background-size: 85% auto;
+        background-position: center 120px;
+    }
+
+    /* コンテンツの横幅を調整 */
+    .detail-content {
+        max-width: 850px;
+        padding: 45px 6% 45px;
+    }
+
+    /* タイトル */
+    .detail-main h1 {
+        font-size: 54px;
+    }
+
+    .detail-subtitle {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    /* 見出し */
+    .detail-main h2 {
+        font-size: 25px;
+    }
+
+    /* プロフィール */
+    .profile-section dl {
+        font-size: 17px;
+        grid-template-columns: 130px minmax(0, 1fr);
+    }
+
+    /* 本文 */
+    .detail-main p:not(.detail-subtitle) {
+        max-width: 650px;
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    /* パネルの余白 */
+    .profile-section,
+    .creation-section,
+    .future-section {
+        padding: 10px 18px 15px;
+    }
+
+    /* 戻るボタン */
+    .back-button {
+        width: 260px;
+        font-size: 18px;
+    }
+}
+
+/* PC版 背景画像のサイズと位置 */
+@media screen and (min-width: 769px) {
+    .detail-main {
+        background-size: 62% auto !important;
+        background-position: center 165px !important;
+    }
+}
